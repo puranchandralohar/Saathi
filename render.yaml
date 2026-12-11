@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: saathi-backend
+    runtime: node
+    rootDir: backend
+    plan: starter          # needed for the persistent disk below; "free" works for testing but loses data
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: APP_TOKEN
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
+      - key: AI_MODEL
+        value: anthropic/claude-haiku-5.5
+      - key: DB_PATH
+        value: /var/data/saathi.db
+      - key: LIMIT_DEVICE_DAILY_AI
+        value: "40"
+      - key: LIMIT_IP_DAILY_AI
+        value: "150"
+      - key: LIMIT_GLOBAL_DAILY_AI
+        value: "3000"
+      - key: CHECKIN_DEADLINE_HOUR
+        value: "19"
+    disk:
+      name: saathi-data
+      mountPath: /var/data
+      sizeGB: 1

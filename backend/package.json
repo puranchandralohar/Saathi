@@ -1,0 +1,21 @@
+{
+  "name": "saathi-backend",
+  "version": "1.0.0",
+  "description": "Backend for Saathi elder-care companion: pairing, reminder sync, family alerts (FCM), Claude-powered assistant and scam checker.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.5.0"
+  }
+}
